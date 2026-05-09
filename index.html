@@ -1,0 +1,1061 @@
+
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Collage Admission Consultant - Premium Education</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        royal: '#1a3a6b',
+        gold: '#c9a84c',
+        cream: '#faf8f4',
+        navy: '#0d2240',
+        lightgold: '#f5edda'
+      },
+      fontFamily: {
+        display: ['Playfair Display', 'serif'],
+        body: ['DM Sans', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.anim-fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+.anim-fade-in { animation: fadeIn 0.6s ease forwards; opacity: 0; }
+.anim-scale-in { animation: scaleIn 0.6s ease forwards; opacity: 0; }
+.anim-float { animation: float 3s ease-in-out infinite; }
+.anim-count { animation: countUp 0.5s ease forwards; opacity: 0; }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+.delay-7 { animation-delay: 0.7s; }
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #c9a84c 0%, #e8d48b 50%, #c9a84c 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(26,58,107,0.15);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0d2240 0%, #1a3a6b 40%, #2a5298 70%, #1a3a6b 100%);
+}
+
+.section-visible .anim-on-scroll {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.nav-glass {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  transition: all 0.3s ease;
+}
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+
+.call-btn {
+  background: #1a3a6b;
+  transition: all 0.3s ease;
+}
+.call-btn:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(26,58,107,0.4); }
+
+.gallery-item { overflow: hidden; border-radius: 12px; }
+.gallery-item img { transition: transform 0.6s ease; width: 100%; height: 100%; object-fit: cover; }
+.gallery-item:hover img { transform: scale(1.1); }
+
+input:focus, select:focus { outline: none; border-color: #c9a84c; box-shadow: 0 0 0 3px rgba(201,168,76,0.2); }
+
+.toast-msg {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: #1a3a6b; color: white; padding: 14px 28px; border-radius: 12px;
+  font-family: 'DM Sans', sans-serif; z-index: 9999; opacity: 0;
+  transition: opacity 0.3s ease; pointer-events: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.toast-msg.show { opacity: 1; }
+ornament {
+  position: absolute; width: 120px; height: 120px; border: 2px solid rgba(201,168,76,0.2);
+  border-radius: 50%; pointer-events: none;
+}
+
+.play-btn {
+  width: 64px; height: 64px; background: rgba(201,168,76,0.9); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease; cursor: pointer;
+}
+.play-btn:hover {
+  background: #c9a84c;
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body bg-white text-gray-800">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Premium App Navigation Header -->
+   <nav id="main-nav" class="nav-glass fixed top-0 left-0 w-full z-50 border-b border-gold/10">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+       <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-royal to-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-royal/20">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none">
+         <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#c9a84c" /><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#c9a84c" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+       <div><span class="font-display font-bold text-royal text-lg sm:text-xl tracking-tight">Technical Collage Admission Consultant</span> <span class="hidden sm:block text-xs text-gold font-medium -mt-1">Centre of Excellence</span>
+       </div>
+      </div><!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center gap-8"><a href="#about" class="text-sm font-medium text-gray-600 hover:text-royal transition-colors">About</a> <a href="#courses" class="text-sm font-medium text-gray-600 hover:text-royal transition-colors">Courses</a> <a href="#faculty" class="text-sm font-medium text-gray-600 hover:text-royal transition-colors">Faculty</a> <a href="#results" class="text-sm font-medium text-gray-600 hover:text-royal transition-colors">Results</a> <a href="#gallery" class="text-sm font-medium text-gray-600 hover:text-royal transition-colors">Gallery</a> <a href="#admission" class="bg-gold hover:bg-yellow-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all">Book Admission</a>
+      </div><!-- Three-Dot Menu Button --> <button id="menu-dots-btn" class="p-2 hover:bg-gray-100 rounded-xl transition-colors" aria-label="Menu">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor" class="text-royal">
+        <circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" />
+       </svg></button>
+     </div>
+    </div><!-- Premium Dropdown Menu -->
+    <div id="premium-menu" class="hidden fixed top-16 sm:top-20 right-4 sm:right-6 w-72 bg-white rounded-2xl shadow-2xl shadow-black/20 border border-gold/10 overflow-hidden z-50 backdrop-blur-xl">
+     <div class="p-4 sm:p-5">
+      <!-- Menu Header -->
+      <div class="flex items-center justify-between mb-4">
+       <h3 class="font-display font-bold text-royal text-sm">Menu</h3><button onclick="document.getElementById('premium-menu').classList.add('hidden')" class="p-1 hover:bg-gray-100 rounded-lg transition-colors"> <i data-lucide="x" class="w-4 h-4 text-gray-600"></i> </button>
+      </div><!-- Navigation Buttons -->
+      <div class="space-y-2 mb-4">
+       <!-- Home --> <a href="#hero" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="home" class="w-4 h-4 text-royal"></i><span class="font-medium text-gray-700">Home</span> </a> <!-- About --> <a href="#about" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="info" class="w-4 h-4 text-gold"></i><span class="font-medium text-gray-700">About</span> </a> <!-- Courses --> <a href="#courses" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i><span class="font-medium text-gray-700">Courses</span> </a> <!-- Faculty --> <a href="#faculty" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="users" class="w-4 h-4 text-blue-600"></i><span class="font-medium text-gray-700">Faculty</span> </a> <!-- Results --> <a href="#results" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i><span class="font-medium text-gray-700">Results</span> </a> <!-- Facilities --> <a href="#facilities" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="building-2" class="w-4 h-4 text-purple-600"></i><span class="font-medium text-gray-700">Facilities</span> </a> <!-- Gallery --> <a href="#gallery" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="image" class="w-4 h-4 text-red-600"></i><span class="font-medium text-gray-700">Gallery</span> </a> <!-- Admission --> <a href="#admission" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="graduation-cap" class="w-4 h-4 text-cyan-600"></i><span class="font-medium text-gray-700">Admission</span> </a> <!-- Contact --> <a href="#contact" onclick="closePremiumMenu()" class="flex items-center gap-2 p-2 rounded-lg hover:bg-cream transition-all group text-sm"> <i data-lucide="mail" class="w-4 h-4 text-indigo-600"></i><span class="font-medium text-gray-700">Contact</span> </a>
+      </div><!-- Divider -->
+      <div class="h-px bg-gray-100 my-3"></div><!-- Action Buttons -->
+      <div class="space-y-2">
+       <!-- Call Now --> <a href="tel:+918401641185" class="flex items-center gap-2 p-2.5 rounded-lg bg-royal hover:bg-blue-700 text-white text-xs font-medium transition-all"> <i data-lucide="phone" class="w-4 h-4"></i><span>Call Now</span> </a> <!-- WhatsApp --> <a href="https://wa.me/919026159718" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-lg bg-green-500 hover:bg-green-600 text-white text-xs font-medium transition-all">
+        <svg width="14" height="14" viewbox="0 0 24 24" fill="white">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg><span>WhatsApp</span> </a> <!-- Location --> <a id="menu-maps-btn" href="https://maps.app.goo.gl/L6cs2d5vQy5jhRgQ7" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2.5 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-medium transition-all"> <i data-lucide="map-pin" class="w-4 h-4"></i><span>Location</span> </a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Premium Hero Section with Modern Design -->
+   <header id="hero" class="relative overflow-hidden min-h-screen sm:min-h-[85vh] flex items-center justify-center pt-24 sm:pt-20"><!-- Animated Background Gradient -->
+    <div class="absolute inset-0 z-0">
+     <div class="absolute inset-0 bg-gradient-to-br from-navy via-royal to-blue-600"></div><!-- Floating Geometric Elements -->
+     <div class="absolute top-20 left-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl anim-float"></div>
+     <div class="absolute bottom-32 right-20 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl anim-float delay-3"></div>
+     <div class="absolute top-1/2 left-1/3 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl anim-float delay-2"></div><!-- Subtle Grid Pattern -->
+     <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(0deg, transparent 24%, rgba(255,255,255,.1) 25%, rgba(255,255,255,.1) 26%, transparent 27%, transparent 74%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.1) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255,255,255,.1) 25%, rgba(255,255,255,.1) 26%, transparent 27%, transparent 74%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.1) 76%, transparent 77%, transparent); background-size: 80px 80px;"></div>
+    </div><!-- Content Container -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-12 sm:py-0"><!-- Trust Badge -->
+     <div class="anim-fade-up mb-6 sm:mb-8"><span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-gold text-xs sm:text-sm font-semibold px-4 py-2 rounded-full hover:bg-white/15 transition-all"> <span class="text-lg">⭐</span> Trusted by 1000+ Students </span>
+     </div><!-- Main Headline with Glow Effect -->
+     <div class="anim-fade-up delay-1 mb-4 sm:mb-6">
+      <div class="relative inline-block"><!-- Glow Background -->
+       <div class="absolute -inset-4 bg-gradient-to-r from-gold/20 via-purple-500/20 to-gold/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div><!-- Headline Text -->
+       <h1 id="hero-headline" class="font-display text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight relative">Best Coaching Institute for Academic Excellence</h1>
+      </div>
+     </div><!-- Subtitle -->
+     <p id="hero-subtext" class="anim-fade-up delay-2 text-base sm:text-lg lg:text-xl text-blue-100 max-w-2xl mx-auto mb-10 sm:mb-12 font-body">Expert Teachers • Smart Classrooms • Proven Results</p><!-- Premium Action Buttons -->
+     <div class="anim-fade-up delay-3 flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center"><!-- Primary Button - Enquiry --> <a href="#admission" class="group relative w-full sm:w-auto">
+       <div class="absolute -inset-1 bg-gradient-to-r from-gold to-yellow-400 rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-300"></div><button class="relative w-full sm:w-auto bg-gradient-to-r from-gold to-yellow-500 hover:from-yellow-400 hover:to-gold text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl flex items-center justify-center gap-2 transition-all transform group-hover:scale-105 shadow-xl shadow-gold/40 text-base sm:text-lg"> <span class="text-xl">🎓</span> Enquiry for Admission </button> </a> <!-- Secondary Button - Call --> <a id="hero-call-btn" href="tel:+918401641185" class="group relative w-full sm:w-auto">
+       <div class="absolute -inset-1 bg-gradient-to-r from-white/30 to-white/10 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div><button class="relative w-full sm:w-auto bg-white/15 backdrop-blur-md hover:bg-white/25 border-2 border-white/30 text-white font-bold px-8 sm:px-10 py-4 sm:py-5 rounded-2xl flex items-center justify-center gap-2 transition-all transform group-hover:scale-105 shadow-lg text-base sm:text-lg"> <span class="text-xl">📞</span> Call Now </button> </a>
+     </div><!-- Stats Row (Hidden on Mobile) -->
+     <div class="anim-fade-up delay-4 hidden sm:flex items-center justify-center gap-8 sm:gap-12 mt-16 sm:mt-20">
+      <div class="text-center">
+       <p class="text-2xl sm:text-3xl font-bold text-gold font-display">18+</p>
+       <p class="text-blue-200 text-xs sm:text-sm mt-1">Years Legacy</p>
+      </div>
+      <div class="w-px h-12 bg-white/20"></div>
+      <div class="text-center">
+       <p class="text-2xl sm:text-3xl font-bold text-gold font-display">5000+</p>
+       <p class="text-blue-200 text-xs sm:text-sm mt-1">Students</p>
+      </div>
+      <div class="w-px h-12 bg-white/20"></div>
+      <div class="text-center">
+       <p class="text-2xl sm:text-3xl font-bold text-gold font-display">98%</p>
+       <p class="text-blue-200 text-xs sm:text-sm mt-1">Success Rate</p>
+      </div>
+     </div>
+    </div><!-- Gradient Fade at Bottom -->
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white via-white/50 to-transparent z-5"></div>
+   </header><!-- About Section with Image -->
+   <section id="about" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="order-2 lg:order-1"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Our Story</span>
+       <h2 id="about-title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">A Legacy of Academic Excellence</h2>
+       <div class="w-20 h-1 bg-gold mt-4 rounded-full"></div>
+       <p id="about-description" class="text-gray-600 leading-relaxed mt-6">To provide world-class education that nurtures critical thinking, creativity, and character in every student, preparing them for global success. With 18+ years of proven track record, we've shaped thousands of successful careers.</p>
+       <div class="grid sm:grid-cols-3 gap-6 mt-8">
+        <div class="text-center">
+         <p class="text-2xl font-bold text-gold">5000+</p>
+         <p class="text-gray-600 text-sm mt-1">Students Enrolled</p>
+        </div>
+        <div class="text-center">
+         <p class="text-2xl font-bold text-gold">500+</p>
+         <p class="text-gray-600 text-sm mt-1">IIT/NEET Selections</p>
+        </div>
+        <div class="text-center">
+         <p class="text-2xl font-bold text-gold">98%</p>
+         <p class="text-gray-600 text-sm mt-1">Pass Rate</p>
+        </div>
+       </div>
+      </div>
+      <div class="order-1 lg:order-2 bg-gradient-to-br from-cream to-lightgold rounded-2xl shadow-2xl shadow-royal/20 w-full aspect-square flex items-center justify-center overflow-hidden"><img src="https://i.ibb.co/fYsfqZh4/In-Shot-. 2.jpg" alt="Students studying together" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #faf8f4 0%, #f5edda 100%)'; this.alt='Image unavailable';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Courses Section -->
+   <section id="courses" class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12 sm:mb-16"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Programs</span>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">Courses &amp; Programs</h2>
+      <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-royal to-blue-500"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-royal/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-royal transition-colors"><i data-lucide="book-open" class="w-7 h-7 text-royal group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">Class 6–10 Foundation</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Strong academic foundation with conceptual clarity and exam preparation for all boards.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-royal/5 text-royal px-2.5 py-1 rounded-full">CBSE</span> <span class="text-xs bg-royal/5 text-royal px-2.5 py-1 rounded-full">ICSE</span> <span class="text-xs bg-royal/5 text-royal px-2.5 py-1 rounded-full">State Board</span>
+        </div>
+       </div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-gold to-yellow-400"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-gold transition-colors"><i data-lucide="flask-conical" class="w-7 h-7 text-gold group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">Class 11–12 Science</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Advanced curriculum with integrated coaching for competitive exams alongside board preparation.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-gold/10 text-gold px-2.5 py-1 rounded-full">PCM</span> <span class="text-xs bg-gold/10 text-gold px-2.5 py-1 rounded-full">PCB</span>
+        </div>
+       </div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors"><i data-lucide="briefcase" class="w-7 h-7 text-emerald-600 group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">Class 11–12 Commerce</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Comprehensive commerce stream with CA foundation prep and business studies excellence.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full">Accounts</span> <span class="text-xs bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full">Economics</span>
+        </div>
+       </div>
+      </div>
+            <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-orange-500 to-red-400"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-500 transition-colors"><i data-lucide="atom" class="w-7 h-7 text-orange-500 group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">IIT-JEE Preparation</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Rigorous coaching with proven methodology, regular mock tests, and personalized mentoring.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-orange-50 text-orange-500 px-2.5 py-1 rounded-full">JEE Main</span> <span class="text-xs bg-orange-50 text-orange-500 px-2.5 py-1 rounded-full">JEE Advanced</span>
+        </div>
+       </div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-pink-500 to-rose-400"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-pink-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-pink-500 transition-colors"><i data-lucide="heart-pulse" class="w-7 h-7 text-pink-500 group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">NEET Preparation</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Dedicated medical entrance coaching with expert biology and chemistry faculty guidance.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-pink-50 text-pink-500 px-2.5 py-1 rounded-full">Biology</span> <span class="text-xs bg-pink-50 text-pink-500 px-2.5 py-1 rounded-full">Chemistry</span>
+        </div>
+       </div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gold/10 group">
+       <div class="h-2 bg-gradient-to-r from-violet-500 to-purple-400"></div>
+       <div class="p-6 sm:p-8">
+        <div class="w-14 h-14 bg-violet-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-violet-500 transition-colors"><i data-lucide="shield-check" class="w-7 h-7 text-violet-500 group-hover:text-white transition-colors"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-royal">Competitive Exams</h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed">Olympiad, NTSE, KVPY and other national-level competitive exam preparation programs.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><span class="text-xs bg-violet-50 text-violet-500 px-2.5 py-1 rounded-full">NTSE</span> <span class="text-xs bg-violet-50 text-violet-500 px-2.5 py-1 rounded-full">Olympiad</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Faculty Section with Images -->
+   <section id="faculty" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12 sm:mb-16"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Our Team</span>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">Expert Faculty</h2>
+      <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/Rkr9VZy9/In-Shot-. 7.jpg" alt="Rahul Verma" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(26, 58, 107, 0.1) 0%, rgba(201, 168, 76, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Rahul Verma</h3>
+        <p class="text-gold text-sm font-medium mt-1">Mathematics</p>
+        <p class="text-gray-500 text-xs mt-2">18+ Years · 500+ Top Scorers</p>
+       </div>
+      </div>
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/bMTwbN1H/In-Shot-. 9.jpg" alt="Amit Singh" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Amit Singh</h3>
+        <p class="text-gold text-sm font-medium mt-1">Physics</p>
+        <p class="text-gray-500 text-xs mt-2">15+ Years · 300+ IIT Selections</p>
+       </div>
+      </div>
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/M5PpQh64/In-Shot-. 1.jpg" alt="Rajesh Kumar" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Rajesh Kumar</h3>
+        <p class="text-gold text-sm font-medium mt-1">Chemistry</p>
+        <p class="text-gray-500 text-xs mt-2">16+ Years · Published Author</p>
+       </div>
+      </div>
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/MDtm4RkM/In-Shot-. 8.jpg" alt="Sandeep Mishra" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Sandeep Mishra</h3>
+        <p class="text-gold text-sm font-medium mt-1">Biology</p>
+        <p class="text-gray-500 text-xs mt-2">14+ Years · State Topper Mentor</p>
+       </div>
+      </div>
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center hidden sm:block">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/yBkXxJqt/In-Shot-. 3.jpg" alt="Manoj Sharma" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Manoj Sharma</h3>
+        <p class="text-gold text-sm font-medium mt-1">English</p>
+        <p class="text-gray-500 text-xs mt-2">12+ Years · Language Expert</p>
+       </div>
+      </div>
+      <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10 text-center hidden lg:block">
+       <div class="w-full aspect-square overflow-hidden"><img src="https://i.ibb.co/s98zH1y7/In-Shot-. 1.jpg" alt="Vivek Pandey" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(96, 165, 250, 0.1) 100%)'; this.alt='Faculty photo';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-display font-bold text-royal">Vivek Pandey</h3>
+        <p class="text-gold text-sm font-medium mt-1">Computer Science</p>
+        <p class="text-gray-500 text-xs mt-2">10+ Years · Tech Innovator</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Results Section -->
+   <section id="results" class="py-16 sm:py-24 hero-gradient relative overflow-hidden">
+    <div class="ornament top-10 right-20 opacity-10"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="text-center mb-12 sm:mb-16"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Our Pride</span>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3">Results &amp; Achievements</h2>
+      <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-center card-hover">
+       <div class="text-3xl sm:text-4xl font-bold text-gold font-display">
+        523
+       </div>
+       <p class="text-blue-200 text-sm mt-2">IIT Selections</p>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-center card-hover">
+       <div class="text-3xl sm:text-4xl font-bold text-gold font-display">
+        847
+       </div>
+       <p class="text-blue-200 text-sm mt-2">NEET Selections</p>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-center card-hover">
+       <div class="text-3xl sm:text-4xl font-bold text-gold font-display">
+        98%
+       </div>
+       <p class="text-blue-200 text-sm mt-2">Board Pass Rate</p>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-6 text-center card-hover">
+       <div class="text-3xl sm:text-4xl font-bold text-gold font-display">
+        15
+       </div>
+       <p class="text-blue-200 text-sm mt-2">State Toppers</p>
+      </div>
+     </div>
+     <div class="text-center">
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-12">🏆 Our Star Toppers</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-3xl mx-auto"><!-- Akash Sharma Card -->
+       <div class="group card-hover bg-gradient-to-br from-white/12 to-white/4 backdrop-blur-md border border-gold/30 rounded-2xl overflow-hidden shadow-lg shadow-black/30 hover:shadow-gold/20 transition-all duration-400"><!-- Badge -->
+        <div class="absolute top-4 right-4 z-10 bg-gradient-to-br from-gold to-yellow-400 text-white px-3 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 shadow-md"><span>🏆</span> AIR Topper
+        </div><!-- Photo Container -->
+        <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-blue-400 to-royal"><img src="https://i.ibb.co/KRD2n0j/In-Shot-. 4.jpg" alt="Akash Sharma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(26, 58, 107, 0.4) 0%, rgba(201, 168, 76, 0.3) 100%)'; this.alt='Student photo';"> <!-- Subtle overlay -->
+         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+        </div><!-- Content -->
+        <div class="p-5 bg-gradient-to-t from-royal/85 to-royal/65">
+         <h4 class="font-display text-lg font-bold text-white">Akash Sharma</h4>
+         <p class="text-blue-100 text-xs mt-1">Class 12 Science</p>
+         <p class="text-gold font-bold text-sm mt-2">96.8% Board Result</p>
+        </div>
+       </div><!-- Priyanka Das Card -->
+       <div class="group card-hover bg-gradient-to-br from-white/12 to-white/4 backdrop-blur-md border border-gold/30 rounded-2xl overflow-hidden shadow-lg shadow-black/30 hover:shadow-gold/20 transition-all duration-400"><!-- Badge -->
+        <div class="absolute top-4 right-4 z-10 bg-gradient-to-br from-gold to-yellow-400 text-white px-3 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 shadow-md"><span>⭐</span> Board Topper
+        </div><!-- Photo Container -->
+        <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-pink-400 to-royal"><img src="https://i.ibb.co/LDSyNW0T/In-Shot-. 6.jpg" alt="Priyanka Das" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(236, 72, 153, 0.4) 0%, rgba(201, 168, 76, 0.3) 100%)'; this.alt='Student photo';"> <!-- Subtle overlay -->
+         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+        </div><!-- Content -->
+        <div class="p-5 bg-gradient-to-t from-royal/85 to-royal/65">
+         <h4 class="font-display text-lg font-bold text-white">Priyanka Das</h4>
+         <p class="text-blue-100 text-xs mt-1">Class 10</p>
+         <p class="text-gold font-bold text-sm mt-2">95.4% Board Result</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Facilities Section -->
+    <section id="facilities" class="py-16 sm:py-24 bg-white">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Infrastructure</span>
+       <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">Smart Facilities</h2>
+       <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+       <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10">
+        <div class="w-full h-48 overflow-hidden"><img src="https://i.ibb.co/KxPJXJBQ/In-Shot-. 5.jpg" alt="Smart classroom" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(26, 58, 107, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%)'; this.alt='Facility';">
+        </div>
+        <div class="p-6">
+         <h3 class="font-display font-bold text-royal flex items-center gap-3">
+          <div class="w-10 h-10 bg-royal/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="monitor" class="w-5 h-5 text-royal"></i>
+          </div> Smart Classrooms</h3>
+         <p class="text-gray-600 text-sm mt-2">Interactive digital boards with multimedia-enabled learning environments.</p>
+        </div>
+       </div>
+       <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10">
+        <div class="w-full h-48 overflow-hidden"><img src="https://i.ibb.co/KRkbjL6/In-Shot-. 5.jpg" alt="Digital learning" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%)'; this.alt='Facility';">
+        </div>
+        <div class="p-6">
+         <h3 class="font-display font-bold text-royal flex items-center gap-3">
+          <div class="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="laptop" class="w-5 h-5 text-gold"></i>
+          </div> Digital Learning</h3>
+         <p class="text-gray-600 text-sm mt-2">AI-powered learning platform with video lectures and practice tests.</p>
+        </div>
+       </div>
+       <div class="card-hover bg-cream rounded-2xl overflow-hidden border border-gold/10">
+        <div class="w-full h-48 overflow-hidden"><img src="https://i.ibb.co/DfsRFzZM/In-Shot-. 6.jpg" alt="Prize distribution" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)'; this.alt='Facility';">
+        </div>
+        <div class="p-6">
+         <h3 class="font-display font-bold text-royal flex items-center gap-3">
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center transition-colors">
+           <i data-lucide="star" class="w-5 h-5 text-purple-600"></i>
+          </div> Smart Facilities</h3>
+         <p class="text-gray-600 text-sm mt-2">Prize distribution and student achievement recognition programs.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Receipt Modal -->
+    <div id="receipt-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 overflow-auto">
+     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl my-auto"><!-- Receipt Header -->
+      <div class="bg-gradient-to-r from-royal to-blue-700 text-white p-6 sm:p-8 rounded-t-3xl">
+       <div class="flex justify-center mb-3">
+        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center"><i data-lucide="check-circle" class="w-8 h-8 text-gold"></i>
+        </div>
+       </div>
+       <h2 class="font-display text-2xl font-bold text-center">Enquiry Received!</h2>
+       <p class="text-blue-100 text-center text-sm mt-2">Your admission enquiry has been submitted</p>
+      </div><!-- Receipt Content -->
+      <div id="receipt-content" class="p-6 sm:p-8 space-y-4">
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Student Name</p>
+        <p id="receipt-name" class="font-bold text-gray-800 text-lg">-</p>
+       </div>
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Mobile Number</p>
+        <p id="receipt-phone" class="font-bold text-gray-800 text-lg">-</p>
+       </div>
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Class</p>
+        <p id="receipt-class" class="font-bold text-gray-800 text-lg">-</p>
+       </div>
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Course Interested</p>
+        <p id="receipt-course" class="font-bold text-gray-800 text-lg">-</p>
+       </div>
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Message</p>
+        <p id="receipt-message" class="font-bold text-gray-800 text-lg break-words">-</p>
+       </div>
+       <div class="border-l-4 border-gold pl-4 py-2">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Date &amp; Time</p>
+        <p id="receipt-datetime" class="font-bold text-gray-800 text-lg">-</p>
+       </div><!-- Confirmation Message -->
+       <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-lg mt-6">
+        <p class="text-sm text-green-800 font-medium">✓ Your enquiry has been successfully sent to the institute. Our team will contact you soon.</p>
+       </div>
+      </div><!-- Receipt Actions -->
+      <div class="p-6 sm:p-8 space-y-3 border-t border-gray-100"><button id="download-receipt-btn" class="w-full bg-gold hover:bg-yellow-600 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all"> <i data-lucide="download" class="w-5 h-5"></i> </button> <button onclick="closeReceiptModal()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 rounded-xl transition-all"> Close </button>
+      </div>
+     </div>
+    </div>
+  <section id="gallery" class="py-16 sm:py-24 bg-cream">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 sm:mb-16"><span class="text-gold font-semibold text-sm tracking-widest uppercase">Campus Life</span>
+       <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">Gallery</h2>
+       <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/xZ96WtP/In-Shot-. 6.jpg" alt="Campus" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #faf8f4 0%, #f5edda 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/fYsfqZh4/In-Shot-. 2.jpg" alt="Study area" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/Rkr9VZy9/In-Shot-. 7.jpg" alt="Classroom" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #fed7aa 0%, #fef3c7 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/bMTwbN1H/In-Shot-. 9.jpg" alt="Lab" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/M5PpQh64/In-Shot-. 1.jpg" alt="Event" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/MDtm4RkM/In-Shot-. 8.jpg" alt="Recreation" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/yBkXxJqt/In-Shot-. 3.jpg" alt="Assembly" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #ddd6fe 0%, #ede9fe 100%)'; this.alt='Gallery image';">
+       </div>
+       <div class="gallery-item aspect-square overflow-hidden bg-gray-100 rounded-lg"><img src="https://i.ibb.co/s98zH1y7/In-Shot-. 1.jpg" alt="Sports" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%)'; this.alt='Gallery image';">
+       </div>
+      </div>
+     </div>
+    </section><!-- Admission Form Section -->
+    <section id="admission" class="py-16 sm:py-24 bg-white">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+       <div><span class="text-gold font-semibold text-sm tracking-widest uppercase">Enroll Now</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-royal mt-3">Begin Your Journey</h2>
+        <div class="w-20 h-1 bg-gold mt-4 rounded-full"></div>
+        <p class="text-gray-600 mt-6 leading-relaxed">Take the first step towards academic excellence. Fill in your details and our counselor will get in touch within 24 hours.</p>
+        <div class="mt-8 space-y-4">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-royal/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="phone" class="w-5 h-5 text-royal"></i>
+          </div>
+          <div>
+           <p class="text-sm text-gray-500">Call Us</p>
+           <p id="display-phone" class="font-semibold text-royal">+91 90261 59718</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-royal/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="mail" class="w-5 h-5 text-royal"></i>
+          </div>
+          <div>
+           <p class="text-sm text-gray-500">Email</p>
+           <p class="font-semibold text-royal">admissions@eliteacademy.edu</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-royal/10 rounded-lg flex items-center justify-center">
+           <i data-lucide="map-pin" class="w-5 h-5 text-royal"></i>
+          </div>
+          <div>
+           <p class="text-sm text-gray-500">Address</p>
+           <p id="display-address" class="font-semibold text-royal">123 Education Lane, Knowledge City</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div>
+        <form id="admission-form" class="bg-cream rounded-2xl p-6 sm:p-8 shadow-xl shadow-royal/5 border border-gold/10">
+         <h3 class="font-display text-xl font-bold text-royal mb-6">Admission Inquiry</h3>
+         <div class="space-y-4">
+          <div class="relative"><label for="inp-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+           <div class="relative"><i data-lucide="user" class="absolute left-3 top-3.5 w-5 h-5 text-royal/60"></i> <input id="inp-name" type="text" required placeholder="Enter student's full name" class="w-full border-2 border-gray-300 rounded-xl pl-10 pr-4 py-3 text-sm font-body transition-all focus:border-gold focus:ring-2 focus:ring-gold/20">
+           </div>
+          </div>
+          <div class="relative"><label for="inp-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+           <div class="relative"><i data-lucide="phone" class="absolute left-3 top-3.5 w-5 h-5 text-royal/60"></i> <input id="inp-phone" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full border-2 border-gray-300 rounded-xl pl-10 pr-4 py-3 text-sm font-body transition-all focus:border-gold focus:ring-2 focus:ring-gold/20">
+           </div>
+          </div>
+          <div class="relative"><label for="inp-class" class="block text-sm font-medium text-gray-700 mb-2">Select Class</label>
+           <div class="relative"><i data-lucide="book" class="absolute left-3 top-3.5 w-5 h-5 text-royal/60 pointer-events-none"></i> <select id="inp-class" required class="w-full border-2 border-gray-300 rounded-xl pl-10 pr-4 py-3 text-sm font-body transition-all focus:border-gold focus:ring-2 focus:ring-gold/20 bg-white appearance-none"> <option value="">Choose class</option> <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option> <option>Class 11 - Science</option><option>Class 11 - Commerce</option><option>Class 12 - Science</option><option>Class 12 - Commerce</option> </select> <i data-lucide="chevron-down" class="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none"></i>
+           </div>
+          </div>
+          <div class="relative"><label for="inp-course" class="block text-sm font-medium text-gray-700 mb-2">Course Interest</label>
+           <div class="relative"><i data-lucide="graduation-cap" class="absolute left-3 top-3.5 w-5 h-5 text-royal/60 pointer-events-none"></i> <select id="inp-course" required class="w-full border-2 border-gray-300 rounded-xl pl-10 pr-4 py-3 text-sm font-body transition-all focus:border-gold focus:ring-2 focus:ring-gold/20 bg-white appearance-none"> <option value="">Choose course</option> <option>Foundation (6-10)</option><option>IIT-JEE Preparation</option><option>NEET Preparation</option> <option>Board Exam Coaching</option><option>Competitive Exams</option> </select> <i data-lucide="chevron-down" class="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none"></i>
+           </div>
+          </div>
+          <div class="relative"><label for="inp-message" class="block text-sm font-medium text-gray-700 mb-2">Message (Optional)</label>
+           <div class="relative"><i data-lucide="message-square" class="absolute left-3 top-3.5 w-5 h-5 text-royal/60 pointer-events-none"></i> <textarea id="inp-message" placeholder="Any additional details..." rows="3" class="w-full border-2 border-gray-300 rounded-xl pl-10 pr-4 py-3 text-sm font-body transition-all focus:border-gold focus:ring-2 focus:ring-gold/20 resize-none"></textarea>
+           </div>
+          </div>
+         </div><button id="submit-btn" type="submit" class="w-full mt-6 bg-gradient-to-r from-gold to-yellow-500 hover:from-yellow-500 hover:to-gold text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all text-sm shadow-lg shadow-gold/30 hover:shadow-gold/40 transform hover:scale-105">
+          <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg> Send Enquiry on WhatsApp </button>
+         <p id="form-msg" class="text-center text-sm mt-3 hidden"></p>
+        </form>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-cream">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+       <h2 class="font-display text-3xl sm:text-4xl font-bold text-royal">Get in Touch</h2>
+       <div class="w-20 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6"><a href="tel:+919026159718" class="card-hover bg-white border border-gold/10 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-royal/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-royal transition-colors"><i data-lucide="phone" class="w-8 h-8 text-royal"></i>
+        </div><h3 class="font-display font-bold text-royal">Call Now</h3><p class="text-gold font-semibold mt-2">+91 90261 59718</p></a> <a href="https://wa.me/919026159718" target="_blank" rel="noopener noreferrer" class="card-hover bg-white border border-gold/10 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg width="32" height="32" viewbox="0 0 24 24" fill="#15803d">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg>
+        </div><h3 class="font-display font-bold text-royal">WhatsApp Chat</h3><p class="text-green-600 font-semibold mt-2">+91 90261 59718</p></a> <a id="menu-maps-btn" href="https://maps.app.goo.gl/L6cs2d5vQy5jhRgQ7" target="_blank" rel="noopener noreferrer" class="card-hover bg-white border border-gold/10 rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="map-pin" class="w-8 h-8 text-red-600"></i>
+        </div><h3 class="font-display font-bold text-royal">Our Location</h3><p class="text-red-600 font-semibold mt-2">Google Maps</p></a>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="bg-navy text-white py-12 sm:py-16">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+       <div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="w-10 h-10 bg-gold/20 rounded-xl flex items-center justify-center">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none">
+           <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#c9a84c" /><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#c9a84c" stroke-width="2" fill="none" />
+          </svg>
+         </div><span class="font-display font-bold text-lg">Technical Collage Admission Consultant</span>
+        </div>
+        <p class="text-blue-300 text-sm leading-relaxed">Shaping futures through quality education since 2005.</p>
+       </div>
+       <div>
+        <h4 class="font-display font-bold mb-4 text-gold">Quick Links</h4>
+        <div class="space-y-2 text-sm text-blue-300"><a href="#about" class="block hover:text-white transition-colors">About Us</a> <a href="#courses" class="block hover:text-white transition-colors">Courses</a> <a href="#results" class="block hover:text-white transition-colors">Results</a> <a href="#admission" class="block hover:text-white transition-colors">Admission</a>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-display font-bold mb-4 text-gold">Programs</h4>
+        <div class="space-y-2 text-sm text-blue-300">
+         <p>IIT-JEE Coaching</p>
+         <p>NEET Coaching</p>
+         <p>Foundation Courses</p>
+         <p>Board Preparation</p>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-display font-bold mb-4 text-gold">Contact</h4>
+        <div class="space-y-2 text-sm text-blue-300">
+         <p id="footer-phone">+91 90261 59718</p>
+         <p id="footer-whatsapp">WhatsApp: +91 90261 59718</p>
+         <p>admissions@eliteacademy.edu</p>
+         <p id="footer-address">123 Education Lane, Knowledge City</p>
+        </div>
+       </div>
+      </div>
+      <div class="border-t border-white/10 mt-10 pt-8 text-center text-blue-400 text-xs">
+       © 2025 Technical Collage Admission Consultant. All rights reserved.
+      </div>
+     </div>
+    </footer><!-- Floating App Navigation Bar -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t-2 border-gold/20 shadow-2xl shadow-black/10 z-40 sm:hidden">
+     <div class="flex justify-around items-center h-20 px-2">
+      <!-- Home --> <a href="#hero" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-cream transition-colors group">
+       <div class="w-10 h-10 bg-royal/10 group-hover:bg-royal/20 rounded-xl flex items-center justify-center transition-colors">
+        <i data-lucide="home" class="w-5 h-5 text-royal"></i>
+       </div><span class="text-xs font-medium text-gray-700 group-hover:text-royal transition-colors">Home</span> </a> <!-- Courses --> <a href="#courses" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-cream transition-colors group">
+       <div class="w-10 h-10 bg-emerald-100 group-hover:bg-emerald-200 rounded-xl flex items-center justify-center transition-colors">
+        <i data-lucide="book-open" class="w-5 h-5 text-emerald-600"></i>
+       </div><span class="text-xs font-medium text-gray-700 group-hover:text-royal transition-colors">Courses</span> </a> <!-- Admission (Center - Larger) --> <a href="#admission" class="flex flex-col items-center gap-1 p-2 rounded-2xl hover:shadow-lg transition-all -mt-4">
+       <div class="w-14 h-14 bg-gradient-to-br from-gold to-yellow-500 hover:from-yellow-400 hover:to-yellow-600 rounded-2xl flex items-center justify-center transition-all shadow-lg shadow-gold/30">
+        <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+       </div><span class="text-xs font-bold text-gold transition-colors">Admission</span> </a> <!-- WhatsApp --> <a href="https://wa.me/919026159718" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-green-50 transition-colors group">
+       <div class="w-10 h-10 bg-green-100 group-hover:bg-green-200 rounded-xl flex items-center justify-center transition-colors">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor" class="text-green-600">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+       </div><span class="text-xs font-medium text-gray-700 group-hover:text-green-600 transition-colors">WhatsApp</span> </a> <!-- Call Now --> <a href="tel:+919026159718" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-blue-50 transition-colors group">
+       <div class="w-10 h-10 bg-blue-100 group-hover:bg-blue-200 rounded-xl flex items-center justify-center transition-colors">
+        <i data-lucide="phone" class="w-5 h-5 text-blue-600"></i>
+       </div><span class="text-xs font-medium text-gray-700 group-hover:text-blue-600 transition-colors">Call</span> </a>
+     </div>
+    </div><!-- Action Buttons (Desktop) - Hidden on Mobile -->
+   <div class="fixed bottom-6 right-6 z-50 flex-col gap-3 hidden sm:flex"><a id="fab-whatsapp" href="https://wa.me/919026159718" target="_blank" rel="noopener noreferrer" class="whatsapp-btn w-14 h-14 rounded-full flex items-center justify-center shadow-lg" aria-label="WhatsApp">
+      <svg width="28" height="28" viewbox="0 0 24 24" fill="white">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg></a> <a id="fab-call" href="tel:+919026159718" class="call-btn w-14 h-14 rounded-full flex items-center justify-center shadow-lg" aria-label="Call"> <i data-lucide="phone" class="w-6 h-6 text-white"></i> </a> <a href="#admission" class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg bg-gold hover:bg-yellow-600 transition-all" aria-label="Book Admission" style="transform: scale(1.1);"> <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i> </a>
+    </div><!-- Toast -->
+    <div id="toast" class="toast-msg"></div><!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+      <div class="flex items-center justify-between p-4 sm:p-6 border-b border-gray-100">
+       <h3 id="video-title" class="font-display font-bold text-royal text-lg">Success Story</h3><button onclick="closeVideoModal()" class="p-1 hover:bg-gray-100 rounded-lg transition-colors"> <i data-lucide="x" class="w-6 h-6 text-gray-600"></i> </button>
+      </div>
+      <div class="aspect-video w-full"><iframe id="video-iframe" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div>
+  <script>
+// Mobile menu
+document.getElementById('menu-dots-btn').addEventListener('click', () => {
+  const menu = document.getElementById('premium-menu');
+  menu.classList.toggle('hidden');
+});
+
+function closePremiumMenu() {
+  document.getElementById('premium-menu').classList.add('hidden');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('premium-menu');
+  const btn = document.getElementById('menu-dots-btn');
+  if (!menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.classList.add('hidden');
+  }
+});
+
+// Toast
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#dc2626' : '#1a3a6b';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Video Modal
+
+
+// Default config
+const defaultConfig = {
+  background_color: '#ffffff',
+  surface_color: '#faf8f4',
+  text_color: '#1a3a6b',
+  primary_action_color: '#c9a84c',
+  secondary_action_color: '#0d2240',
+  font_family: 'Playfair Display',
+  font_size: 16,
+  hero_headline: 'Best Coaching Institute for Academic Excellence',
+  hero_subtext: 'Expert Teachers • Smart Classrooms • Proven Results',
+  about_title: 'A Legacy of Academic Excellence',
+  about_description: 'To provide world-class education that nurtures critical thinking, creativity, and character in every student, preparing them for global success. With 18+ years of proven track record, we\'ve shaped thousands of successful careers.',
+  phone_number: '+91 90261 59718',
+  whatsapp_number: '+91 90261 59718',
+  address_text: '123 Education Lane, Knowledge City',
+  maps_url: 'https://maps.app.goo.gl/L6cs2d5vQy5jhRgQ7'
+};
+
+let admissionData = [];
+
+// Element SDK
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const c = { ...defaultConfig, ...config };
+
+    // Font
+    const ff = c.font_family + ', Playfair Display, serif';
+    document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = ff);
+
+    // Font size
+    const bs = c.font_size;
+    document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${bs * 2.5}px`);
+    document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${bs * 2}px`);
+    document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${bs * 1.25}px`);
+    // Text
+    document.getElementById('hero-headline').textContent = c.hero_headline;
+    document.getElementById('hero-subtext').textContent = c.hero_subtext;
+    document.getElementById('about-title').textContent = c.about_title;
+    document.getElementById('about-description').textContent = c.about_description;
+    document.getElementById('display-phone').textContent = c.phone_number;
+    document.getElementById('footer-phone').textContent = c.phone_number;
+    document.getElementById('footer-whatsapp').textContent = 'WhatsApp: ' + c.whatsapp_number;
+    document.getElementById('display-address').textContent = c.address_text;
+    document.getElementById('footer-address').textContent = c.address_text;
+    
+    // Update links
+    document.getElementById('hero-call-btn').href = 'tel:' + c.phone_number.replace(/\s+/g, '');
+    document.getElementById('fab-call').href = 'tel:' + c.phone_number.replace(/\s+/g, '');
+    document.getElementById('fab-whatsapp').href = 'https://wa.me/' + c.whatsapp_number.replace(/\D/g, '');
+    document.getElementById('menu-maps-btn').href = c.maps_url;
+  },
+  mapToCapabilities: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return {
+      recolorables: [
+        { get: () => c.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => c.font_family,
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => c.font_size,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    };
+  },
+  mapToEditPanelValues: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return new Map([
+      ['hero_headline', c.hero_headline],
+      ['hero_subtext', c.hero_subtext],
+      ['about_title', c.about_title],
+      ['about_description', c.about_description],
+      ['phone_number', c.phone_number],
+      ['whatsapp_number', c.whatsapp_number],
+      ['address_text', c.address_text],
+      ['maps_url', c.maps_url]
+    ]);
+  }
+});
+
+// Data SDK
+const dataHandler = {
+  onDataChanged(data) {
+    admissionData = data;
+  }
+};
+
+(async () => {
+  const r = await window.dataSdk.init(dataHandler);
+  if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// Form
+document.getElementById('admission-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const msg = document.getElementById('form-msg');
+
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const cl = document.getElementById('inp-class').value;
+  const course = document.getElementById('inp-course').value;
+  const message = document.getElementById('inp-message').value.trim();
+
+  if (!name || !phone || !cl || !course) {
+    msg.textContent = 'Please fill all required fields.';
+    msg.className = 'text-center text-sm mt-3 text-red-500';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  if (admissionData.length >= 999) {
+    showToast('Maximum inquiries reached. Please call us directly.', true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> Submitting...';
+
+  const result = await window.dataSdk.create({
+    name, phone, class_level: cl, course, message, submitted_at: new Date().toISOString()
+  });
+
+  if (result.isOk) {
+    // Format receipt message for WhatsApp
+    const now = new Date();
+    const dateTime = now.toLocaleString('en-IN', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric', 
+      hour: '2-digit', 
+      minute: '2-digit',
+      second: '2-digit'
+    });
+          const receiptMessage = `🎓 *Admission Enquiry Receipt*
+
+Hello Sir/Madam,
+
+A new student enquiry has been received from the institute website.
+
+*Student Name:* ${name}
+*Mobile Number:* ${phone}
+*Class:* ${cl}
+*Course Interested:* ${course}
+*Message:* ${message || 'No additional message'}
+*Date & Time:* ${dateTime}
+
+Please contact the student soon regarding admission and classes.
+
+Thank you.`;
+
+    // Send receipt to institute via WhatsApp
+    const waPhone = defaultConfig.whatsapp_number.replace(/\D/g, '');
+    const encodedReceipt = encodeURIComponent(receiptMessage);
+    window.open(`https://wa.me/${waPhone}?text=${encodedReceipt}`, '_blank');
+
+    // Show success modal
+    setTimeout(() => {
+      showSuccessModal();
+    }, 500);
+
+    msg.textContent = '';
+    msg.classList.add('hidden');
+    e.target.reset();
+    showToast('Admission enquiry sent successfully!', false);
+  } else {
+    msg.textContent = 'Something went wrong. Please try again or call us.';
+    msg.className = 'text-center text-sm mt-3 text-red-500';
+    msg.classList.remove('hidden');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg> Send Enquiry on WhatsApp';
+  lucide.createIcons();
+});
+//Success Modal
+function showSuccessModal() {
+  document.getElementById('success-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function closeSuccessModal() {
+  document.getElementById('success-modal').classList.add('hidden');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Init icons
+lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dc05c02f6023bec',t:'MTc3MzQ2MDcwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.lucide) { lucide.createIcons(); }
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const form=document.getElementById("admission-form");
+if(!form) return;
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+function get(id){
+const el=document.getElementById(id);
+return el?el.value.trim():"";
+}
+
+let name=get("inp-name");
+let phone=get("inp-phone");
+let cls=get("inp-class");
+let course=get("inp-course");
+let message=get("inp-message");
+
+let now=new Date();
+
+let date = now.getDate();
+let month = now.toLocaleDateString('en-IN', { month: 'long' });
+let year = now.getFullYear();
+
+let time = now.toLocaleTimeString('en-IN', {
+hour: '2-digit',
+minute: '2-digit',
+second: '2-digit',
+hour12: true
+});
+
+let dateTime = `${date} ${month} ${year} at ${time}`;
+
+
+let receipt=`🎓 New Admission Enquiry
+
+Hello Sir/Madam,
+
+A new student enquiry has been received from the institute website.
+
+Student Name: ${name}
+Mobile Number: ${phone}
+Class: ${cls}
+Course Interested: ${course}
+Message: ${message}
+Date and Time: ${dateTime}
+
+Please contact the student soon regarding admission.
+
+Thank you.`;
+
+let url="https://wa.me/919026159718?text="+encodeURIComponent(receipt);
+
+window.open(url,"_blank");
+
+let confirmBox=document.createElement("div");
+confirmBox.innerText="Your enquiry has been successfully sent to the institute.";
+confirmBox.style.background="#16a34a";
+confirmBox.style.color="white";
+confirmBox.style.padding="12px 20px";
+confirmBox.style.borderRadius="10px";
+confirmBox.style.marginTop="15px";
+confirmBox.style.fontWeight="600";
+form.appendChild(confirmBox);
+
+form.reset();
+
+});
+
+});
+</script>
+
+</body>
+</html>
